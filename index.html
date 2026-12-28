@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Dream Book</title>
+<meta name="claude:search" content="Prototype shop for a personalised children's storybook about the child's dream job. A parent types a name, picks a dream and hair and skin, sees the cover change live, flips through the pages and adds it to a demo cart. Animated, illustrated, picture-book style. No payment is taken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">My Dream Book</a>
+  <nav aria-label="Sections">
+    <a href="#make">Make a book</a>
+    <a href="#shelf">All dreams</a>
+    <a href="#keep">Keep the dream</a>
+  </nav>
+  <button class="cartbtn" id="cartOpen" type="button">Cart <span id="cartCount">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Put their dream<br>in their hands.</h1>
+      <p>A printed storybook where your child is already the astronaut, doctor or pilot they imagine. Theirs to read, show and keep.</p>
+      <form class="hero-form" id="heroForm">
+        <label for="heroName">Your child's name</label>
+        <div>
+          <input id="heroName" maxlength="12" autocomplete="off">
+          <button type="submit" class="btn">See their cover</button>
+        </div>
+      </form>
+    </div>
+    <div class="hero-stage">
+      <div id="heroArt"></div>
+      <p class="hero-tag"><span id="heroTag"></span></p>
+      <button type="button" class="pause" id="pause" aria-pressed="false">Pause animation</button>
+    </div>
+  </section>
+
+  <section id="make" class="band studio">
+    <div class="wrap">
+      <h2>Make their cover</h2>
+      <p class="lead">Type a name and choose a dream. The book changes as you go.</p>
+      <div class="studio-grid">
+        <div class="controls">
+          <label class="field" for="name">Child's name
+            <input id="name" maxlength="12" autocomplete="off">
+          </label>
+          <fieldset><legend>Their dream</legend><div class="chips" id="dreamChips"></div></fieldset>
+          <fieldset><legend>Hair</legend><div class="chips" id="hairChips"></div></fieldset>
+          <fieldset><legend>Hair colour</legend><div class="swatches" id="colorChips"></div></fieldset>
+          <fieldset><legend>Skin tone</legend><div class="swatches" id="skinChips"></div></fieldset>
+        </div>
+        <div class="preview">
+          <div class="bigbook" id="bigBook"><div class="bigbook-pages"></div><div class="bigbook-cover" id="bigCover"></div></div>
+          <div class="preview-actions">
+            <a class="btn ghost" href="#inside">Look inside</a>
+            <button type="button" class="btn" data-add>Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside" class="band inside">
+    <div class="wrap">
+      <h2>Look inside <span data-name></span>'s book</h2>
+      <p class="lead">Tap a page or use the arrows.</p>
+      <div class="flip-stage">
+        <div class="flipbook" id="flipbook"></div>
+      </div>
+      <p class="flip-caption" id="flipCaption" aria-live="polite"></p>
+      <div class="flip-nav">
+        <button type="button" class="btn ghost" id="prev">Previous page</button>
+        <span id="pageNo"></span>
+        <button type="button" class="btn ghost" id="next">Next page</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band moments">
+    <div class="wrap">
+      <h2>The day it arrives</h2>
+      <div class="moment-grid">
+        <figure class="moment"><div data-moment="open"></div><figcaption><b>"That is me!"</b>They open it and find themselves on page one.</figcaption></figure>
+        <figure class="moment"><div data-moment="parents"></div><figcaption><b>"We see you."</b>They show you, and you get to say you believe in it too.</figcaption></figure>
+        <figure class="moment"><div data-moment="friends"></div><figcaption><b>Show and tell.</b>A dream is easier to talk about when you can hold it up.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="shelf" class="band shelf">
+    <div class="wrap">
+      <h2>Which dream is theirs?</h2>
+      <p class="lead">Touch a cover to open it.</p>
+      <div class="chips" id="filters" role="group" aria-label="Filter books"></div>
+      <div class="books" id="books"></div>
+    </div>
+  </section>
+
+  <section class="band journey">
+    <div class="wrap">
+      <h2>From their name to your door</h2>
+      <div class="journey-grid">
+        <div class="journey-visual"><div id="journeyArt"></div><div class="bar"><i id="journeyBar"></i></div></div>
+        <ol class="steps">
+          <li data-step="0"><h3>Tell us who they are</h3><p>Their name, their dream and, if you wish, a photo. A parent gives permission first.</p></li>
+          <li data-step="1"><h3>We draw them into the dream</h3><p>Your child becomes the hero of every page.</p></li>
+          <li data-step="2"><h3>You approve, then we print</h3><p>We send the pages on WhatsApp. Nothing is printed until you say yes.</p></li>
+          <li data-step="3"><h3>It arrives at your door</h3><p>Wrapped and ready for them to open.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="keep" class="band keep">
+    <div class="wrap">
+      <h2>Write it down today. Read it together at 18.</h2>
+      <p class="lead">Dreams change. That is why this one is worth keeping. The last page holds their own words and the date.</p>
+      <div class="keep-grid">
+        <div class="controls">
+          <label class="field" for="words">What do they want to be or do? Use their words.
+            <textarea id="words" maxlength="80" rows="3"></textarea>
+          </label>
+          <label class="field" for="age">Their age today
+            <select id="age"></select>
+          </label>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="card" id="dreamCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band buy">
+    <div class="wrap">
+      <h2>Choose their book</h2>
+      <div class="editions" id="editions" role="radiogroup" aria-label="Edition"></div>
+      <label class="addon" for="pdf"><input type="checkbox" id="pdf"> Also email me a PDF copy (+ ₹149)</label>
+      <ul class="promises">
+        <li><b>One price</b>Delivery included, nothing added at checkout.</li>
+        <li><b>You approve first</b>See the pages before we print.</li>
+        <li><b>Reprinted free</b>If the print is damaged or wrong.</li>
+        <li><b>Arrives by 8 January</b>Sample date for an order placed today.</li>
+      </ul>
+      <button type="button" class="btn big" data-add>Add <span data-name></span>'s book to cart</button>
+      <p class="note">Parent reviews and photos will appear here once real families have the book.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Prototype. Prices, dates and promises are samples, and no order or payment is taken.</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Cart" inert>
+  <div class="drawer-head"><h3>Your cart</h3><button type="button" class="btn ghost" id="cartClose">Close</button></div>
+  <ul id="cartItems"></ul>
+  <p class="total">Total <b id="cartTotal">₹0</b></p>
+  <button type="button" class="btn big" id="checkout">Checkout</button>
+  <p class="note" id="checkoutNote" role="status"></p>
+</aside>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
